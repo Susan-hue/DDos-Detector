@@ -1,0 +1,9 @@
+# Sentinel DDoS Detector — Python dependencies
+# Install with: pip install -r requirements.txt
+
+pyyaml==6.0.1    # reads config.yaml into a Python dict
+psutil==5.9.8    # reads CPU and memory usage for the dashboard
+
+# Everything else (json, threading, collections, http.server,
+# subprocess, signal, logging) is part of Python's standard library
+# — no installation needed

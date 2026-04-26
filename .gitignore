@@ -1,5 +1,30 @@
-*.key
-*.pem
+# Config — contains Slack webhook URL, never commit this
+detector/config.yaml
+
+# Audit logs — generated at runtime, not source code
+/var/log/ddos-detector/
+
+# Python cache files — generated automatically by Python
 __pycache__/
 *.pyc
-.env
+*.pyo
+*.pyd
+.Python
+
+# Python virtual environment — if anyone runs locally
+venv/
+.venv/
+env/
+
+# VSCode local settings
+.vscode/
+
+# Docker build cache
+.dockerignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Claude Code editor directories
+.claude/
