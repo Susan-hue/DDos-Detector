@@ -205,6 +205,20 @@ DDos-Detector/
 ├── docker-compose.yml
 └── README.md
 ```
+
+## What Each File Does
+
+| File | Responsibility |
+|---|---|
+| `main.py` | Entry point — creates all components, wires them together, starts all threads |
+| `monitor.py` | Tails the Nginx log file line by line in real time, parses JSON, passes each entry to the detector |
+| `baseline.py` | Maintains a 30-minute rolling window of traffic, calculates mean and stddev every 60 seconds |
+| `detector.py` | Compares current traffic against baseline using z-scores, fires callbacks when anomaly detected |
+| `blocker.py` | Adds iptables DROP rules for banned IPs, writes structured audit log entries |
+| `unbanner.py` | Schedules automatic IP releases on a backoff schedule (10min → 30min → 2hrs → permanent) |
+| `notifier.py` | Sends Slack webhook alerts for ban, unban, and global anomaly events |
+| `dashboard.py` | Serves the live metrics web UI at port 8080, refreshes every 3 seconds |
+| `config.yaml` | All thresholds and settings — nothing is hardcoded in the Python files |
  
 ## Blog Post
  
