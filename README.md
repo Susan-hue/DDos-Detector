@@ -222,7 +222,7 @@ DDos-Detector/
  
 ## Blog Post
  
-[Link to be added after publishing]
+[ https://susan-amechi.hashnode.dev/i-built-a-real-time-ddos-detection-engine-from-scratch-here-s-how-it-works ]
  
 ## Screenshots
  
