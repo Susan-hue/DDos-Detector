@@ -35,7 +35,7 @@ The baseline maintains a 30-minute rolling window of per-second request counts, 
 
 **Formula:**
 mean   = sum(counts) / n
-stddev = sqrt( sum((x - mean)²) / n )
+stddev = sqrt( sum((x - mean)^2) / n )
 
 ## How Anomaly Detection Works
 
@@ -52,8 +52,8 @@ The rate multiplier catches attacks before the baseline has enough data for reli
 
 **Error surge:** If an IP's 4xx/5xx rate is 3x the baseline error rate, its thresholds are tightened by 0.6x — catching scanners sooner.
 
-**Per-IP anomaly** → iptables DROP + Slack alert within 10 seconds
-**Global anomaly** → Slack alert only (no block — can't block the whole internet)
+- **Per-IP anomaly** → iptables DROP + Slack alert within 10 seconds
+- **Global anomaly** → Slack alert only (no block — can't block the whole internet)
 
 ## How iptables Blocks an IP
 
@@ -92,9 +92,11 @@ dashboard.py → live UI at :8080
 ## Setup Instructions
 
 ### 1. Provision a Linux VPS
-Minimum 2 vCPU, 2GB RAM.
+
+Minimum 2 vCPU, 2GB RAM. Oracle Linux 9, Ubuntu 22, or any modern distro.
 
 ### 2. Install Docker
+
 ```bash
 curl -fsSL https://get.docker.com | sh
 sudo usermod -aG docker $USER
@@ -102,42 +104,18 @@ newgrp docker
 ```
 
 ### 3. Clone the repository
+
 ```bash
 git clone https://github.com/Susan-hue/DDos-Detector.git
 cd DDos-Detector
 ```
 
 ### 4. Create config.yaml
-```bash
-cat > detector/config.yaml << 'CONF'
-server_ip: "your.server.ip"
-log_path: "/var/log/nginx/hng-access.log"
-logging:
-  level: "INFO"
-slack:
-  webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK"
-baseline:
-  window_seconds: 1800
-  recalc_interval: 60
-  min_samples: 30
-  floor_mean: 1.0
-  floor_stddev: 0.5
-detector:
-  window_seconds: 60
-  zscore_threshold: 3.0
-  rate_multiplier: 5.0
-  error_surge_multiplier: 3.0
-  error_surge_tighten_factor: 0.6
-  global_anomaly_cooldown: 60
-blocker:
-  dry_run: false
-dashboard:
-  host: "0.0.0.0"
-  port: 8080
-CONF
-```
+
+Create `detector/config.yaml` with your Slack webhook and server IP. See the config section above for the full structure.
 
 ### 5. Open firewall ports
+
 ```bash
 sudo firewall-cmd --permanent --add-port=80/tcp
 sudo firewall-cmd --permanent --add-port=8080/tcp
@@ -145,11 +123,13 @@ sudo firewall-cmd --reload
 ```
 
 ### 6. Bring up the stack
+
 ```bash
 docker compose up -d --build
 ```
 
 ### 7. Verify
+
 ```bash
 docker compose ps
 docker compose logs detector --tail=20
@@ -179,7 +159,7 @@ DDos-Detector/
 
 ## Blog Post
 
-[Link to be added]
+[Link to be added after publishing]
 
 ## Screenshots
 
@@ -192,3 +172,4 @@ DDos-Detector/
 | Iptables-banned.png | iptables DROP rule |
 | Audit-log.png | Structured audit log |
 | Baseline-graph.png | Hourly baseline comparison |
+
