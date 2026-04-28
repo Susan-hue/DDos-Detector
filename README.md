@@ -5,7 +5,7 @@ A real-time anomaly detection and DDoS mitigation daemon built for HNG Stage 3 D
 ## Live URLs
  
 - **Metrics Dashboard:** http://susan-sentinel.duckdns.org:8080
-- **Server IP:** 92.4.135.135
+- **Server IP:** 35.192.215.212
 - **GitHub:** https://github.com/Susan-hue/DDos-Detector
 ## Language Choice
  
